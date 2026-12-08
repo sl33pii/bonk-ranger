@@ -8,8 +8,8 @@ and a column on the right shows what's inside. A column on the left shows the pa
 ![Moving through a project: a directory, C source, an image, an archive, a PDF, a sound](img/demo.gif)
 
 It isn't a file manager. The listing in the middle is still Lem's own directory mode with all
-its keys, and the preview just follows the cursor. It's one Lisp file and nothing in Lem is
-patched.
+its keys, and the preview just follows the cursor. It's plain Lisp you load from your init, and
+nothing in Lem is patched.
 
 Heads up: I didn't hand-write the Lisp. Claude Code wrote it from what I asked for, and I use it
 and review it. Worth a read before you load it.
@@ -74,13 +74,20 @@ inkwell/        │/tmp/projects/inkwell/src/      │main.c · 922 B · C
 
 ## Install
 
-Copy `bonk-preview.lisp` to `~/.config/lem/` and add this to `init.lisp`:
+```sh
+git clone https://github.com/sl33pii/bonk-ranger ~/.local/share/lem/extensions/bonk-ranger
+```
+
+and in `~/.config/lem/init.lisp`:
 
 ```lisp
 (in-package :lem-user)
-(load (merge-pathnames "bonk-preview.lisp" (lem-home)))
+(load "~/.local/share/lem/extensions/bonk-ranger/bonk-preview.lisp")
 (define-key *global-keymap* "C-c r" 'bonk-ranger)   ; I use SPC r
 ```
+
+`bonk-preview.lisp` only loads the rest: the code is in `src/`, one file per part, and the top
+of `bonk-preview.lisp` says what's in each.
 
 You need a recent Lem built from source on SBCL, `timeout` from coreutils, and whichever of the
 programs above you want. Pictures need the SDL2 frontend.
@@ -89,7 +96,7 @@ The names all start with `bonk` because that's the prefix of my own config.
 
 ## Settings
 
-Variables at the top of the file; set them after the `load`. The ones I'd actually touch:
+Variables in `src/settings.lisp`; set them after the `load`. The ones I'd actually touch:
 
 | Variable | Default | |
 |---|---|---|
@@ -106,7 +113,7 @@ your init.
 
 - It reaches into Lem internals that aren't exported (bits of `lem/directory-mode/internal`,
   `lem/buffer/internal`, `lem-sdl2` and `lem/filer`). A Lem update can break it. The list is at
-  the top of the file.
+  the top of `bonk-preview.lisp`.
 - What kind of preview you get depends on the file name, not the contents. A PNG called
   `notes.txt` gets treated as text.
 - It needs the right side window. If something else has it, `bonk-ranger` says so and does
