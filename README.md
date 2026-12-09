@@ -123,8 +123,7 @@ your init.
 - Tried on one Linux machine, in SDL2 and ncurses. Never on macOS or Windows, and not with
   `rar` or `7z` files.
 
-The screenshots are the real SDL2 Lem browsing a made-up project; `demo/capture.sh` generates
-the project and takes them.
+The screenshots are the real SDL2 Lem browsing a made-up project.
 
 ## Licence
 
